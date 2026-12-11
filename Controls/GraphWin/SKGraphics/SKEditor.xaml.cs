@@ -286,7 +286,8 @@ public partial class SKEditor : UserControl
         Fit();
     }
 
-    private void InvokeTransformationsChangedEvent() => TransformChanged?.Invoke((_modelTransform.GetTransformation(), _modelTransformWithoutTranslation.GetTransformation()));
+    private void InvokeTransformationsChangedEvent() => 
+        TransformChanged?.Invoke((_modelTransform.GetTransformation(), _modelTransformWithoutTranslation.GetTransformation()));
     private void DrawSubstrate(SKCanvas canvas)
     {
         using var fill = new SKPaint
@@ -994,7 +995,9 @@ public partial class SKEditor : UserControl
             worldCenter = new SKPoint(bounds.MidX, bounds.MidY);
         }
         _modelTransform = Transform2D.Rotate(90, worldCenter).Then(_modelTransform);
-        _modelTransformWithoutTranslation = Transform2D.Rotate(90, new SKPoint(0f, 0f)).Then(_modelTransformWithoutTranslation);
+        //_modelTransformWithoutTranslation = Transform2D.Rotate(90, new SKPoint(0f, 0f)).Then(_modelTransformWithoutTranslation);
+        _modelTransformWithoutTranslation = _modelTransformWithoutTranslation
+            .Then(Transform2D.Rotate(90, new SKPoint(0f, 0f)));
         InvokeTransformationsChangedEvent();
         _modelRotated ^= true;
         InvalidateCanvas(true);
@@ -1007,7 +1010,9 @@ public partial class SKEditor : UserControl
             worldCenter = new SKPoint(bounds.MidX, bounds.MidY);
         }
         _modelTransform = Transform2D.Rotate(-90, worldCenter).Then(_modelTransform);
-        _modelTransformWithoutTranslation = Transform2D.Rotate(-90, new SKPoint(0f, 0f)).Then(_modelTransformWithoutTranslation);
+        //_modelTransformWithoutTranslation = Transform2D.Rotate(-90, new SKPoint(0f, 0f)).Then(_modelTransformWithoutTranslation);
+        _modelTransformWithoutTranslation = _modelTransformWithoutTranslation
+            .Then(Transform2D.Rotate(-90, new SKPoint(0f, 0f)));
         InvokeTransformationsChangedEvent();
         _modelRotated ^= true;
         InvalidateCanvas(true);
@@ -1047,7 +1052,9 @@ public partial class SKEditor : UserControl
         {
             _modelTransform = Transform2D.MirrorX(worldCenter).Then(_modelTransform);
         }
-        _modelTransformWithoutTranslation = Transform2D.MirrorY(new SKPoint(0f, 0f)).Then(_modelTransformWithoutTranslation);
+        //_modelTransformWithoutTranslation = Transform2D.MirrorY(new SKPoint(0f, 0f)).Then(_modelTransformWithoutTranslation);
+        _modelTransformWithoutTranslation = _modelTransformWithoutTranslation
+            .Then(Transform2D.MirrorY(new SKPoint(0f, 0f)));
         InvokeTransformationsChangedEvent();
         InvalidateCanvas(true);
     }
